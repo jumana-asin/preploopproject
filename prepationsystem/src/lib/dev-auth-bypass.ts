@@ -29,7 +29,7 @@ export const DEV_BYPASS_EMAIL = "demo@preploop.ai";
 
 /**
  * Open access is ON unless REQUIRE_LOGIN=true is set.
- * Kept free of imports so it is safe to call from the Edge middleware.
+ * Kept free of imports so it is safe to call from the proxy.
  */
 export function isDevAuthBypassEnabled(): boolean {
   return process.env.REQUIRE_LOGIN !== "true";

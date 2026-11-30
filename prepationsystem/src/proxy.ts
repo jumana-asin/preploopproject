@@ -4,7 +4,7 @@ import { isDevAuthBypassEnabled } from "@/lib/dev-auth-bypass";
 const SESSION_COOKIE = "preploop_session";
 
 /**
- * Edge guard for protected routes.
+ * Proxy guard for protected routes.
  *
  * It intentionally does ONE thing: send visitors without a session cookie to
  * /login, remembering where they were headed.
@@ -12,11 +12,11 @@ const SESSION_COOKIE = "preploop_session";
  * It deliberately does NOT redirect /login -> /dashboard when a cookie exists.
  * A cookie can be present but stale/expired, and redirecting on presence alone
  * created an infinite /login <-> /dashboard loop (the server validates the
- * session, fails, sends the user to /login, and the edge would bounce them back).
+ * session, fails, sends the user to /login, and the proxy would bounce them back).
  * The login page itself redirects genuinely signed-in users via `getCurrentUser`,
  * so authenticated visitors still never see the form.
  */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const hasSession = Boolean(request.cookies.get(SESSION_COOKIE)?.value);
 

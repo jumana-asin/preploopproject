@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: "security",
+  },
   /**
    * Dev-only: Next.js 16 refuses to hydrate the client bundle when the page is
    * served from an origin that is not explicitly allowed. Accessing the dev
